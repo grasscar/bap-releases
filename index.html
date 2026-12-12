@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bap 2 - Aion Companion</title>
+<link rel="icon" href="bap.png">
+<style>
+  @font-face { font-family: Archivo; src: url(archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+  :root { --bg: #0e1014; --panel: #161a21; --line: #262c36; --text: #e8eaef; --muted: #9aa3b2; --accent: #3bb8d4; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15.5px/1.55 Archivo, system-ui, sans-serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 56px 22px 64px; }
+  header { display: flex; align-items: center; gap: 14px; }
+  header img { width: 56px; height: 56px; }
+  h1 { margin: 0; font-size: 30px; font-weight: 780; font-stretch: 112%; letter-spacing: -.4px; line-height: 1.1; }
+  h1 span { display: block; font-size: 15px; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--muted); }
+  .lede { margin: 22px 0 26px; font-size: 17px; }
+  .get { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 16px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 9px; background: var(--accent); color: #061318; font-weight: 720; text-decoration: none; }
+  .btn:hover { filter: brightness(1.1); }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  .ver { color: var(--muted); font-size: 14px; }
+  h2 { margin: 38px 0 10px; font-size: 19px; font-weight: 720; }
+  ol, ul { margin: 0; padding-left: 22px; }
+  li { margin: 6px 0; }
+  a { color: var(--accent); }
+  .rel { padding: 14px 0; border-top: 1px solid var(--line); }
+  .rel:first-of-type { border-top: 0; padding-top: 4px; }
+  .rel h3 { margin: 0 0 4px; font-size: 15.5px; font-weight: 700; }
+  .rel h3 time { color: var(--muted); font-weight: 500; margin-left: 8px; font-size: 14px; }
+  .rel p { margin: 4px 0; }
+  .note { margin-top: 40px; color: var(--muted); font-size: 13.5px; }
+  @media (max-width: 480px) { main { padding-top: 32px; } h1 { font-size: 25px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="bap.png" alt=""><h1>bap 2<span>Aion Companion</span></h1></header>
+  <p class="lede">Boss timers, a boss DPS meter with a popout you can keep over the game, and tracking for your loot, Abyss Points and Rank Points, for Aion 2 on Windows.</p>
+  <div class="get">
+    <a class="btn" href="https://github.com/authbren/bap-releases/releases/latest/download/bap-2-Setup.exe">Download for Windows</a>
+    <span class="ver" id="ver">The latest version</span>
+  </div>
+
+  <h2>Installing</h2>
+  <ol>
+    <li>Run the setup. Windows may say <em>Windows protected your PC</em>, because the setup isn't signed: click <em>More info</em>, then <em>Run anyway</em>.</li>
+    <li>bap needs <a href="https://npcap.com/#download">Npcap</a> to see the game's traffic. If it isn't installed, the setup points you to it; keep its default options.</li>
+    <li>Start the game. bap opens with it; its shortcut is in the Start menu as <em>bap 2</em>.</li>
+  </ol>
+  <p>Once it's installed, bap tells you when there's a new version: an <em>Update</em> button appears beside its version number.</p>
+
+  <h2>What's new</h2>
+  <div id="notes"><p class="ver">See <a href="https://github.com/authbren/bap-releases/releases">all versions</a>.</p></div>
+
+  <p class="note">bap only reads the game's network traffic on your own PC: it never changes the game or sends anything to it, and it doesn't send your data anywhere. Tools that read game traffic may be against the game's terms of service; use it at your own risk.</p>
+</main>
+<script>
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const day = d => new Date(d).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+  function body(text) {                       // release notes: "- " lines become a list, the rest paragraphs
+    let out = "", list = [];
+    const flush = () => { if (list.length) { out += "<ul>" + list.map(l => `<li>${l}</li>`).join("") + "</ul>"; list = []; } };
+    for (const raw of (text || "").split(/\r?\n/)) {
+      const l = raw.trim(); if (!l) { flush(); continue; }
+      if (/^[-*] /.test(l)) list.push(esc(l.slice(2))); else { flush(); out += `<p>${esc(l)}</p>`; }
+    }
+    flush(); return out;
+  }
+  fetch("https://api.github.com/repos/authbren/bap-releases/releases?per_page=6").then(r => r.ok ? r.json() : Promise.reject())
+    .then(rs => {
+      rs = rs.filter(r => !r.draft && !r.prerelease); if (!rs.length) return;
+      const a = rs[0].assets.find(x => x.name === "bap-2-Setup.exe");
+      document.getElementById("ver").textContent = `Version ${rs[0].tag_name}, ${day(rs[0].published_at)}${a ? `, ${(a.size / 1048576).toFixed(1)} MB` : ""}`;
+      document.getElementById("notes").innerHTML = rs.map(r => `<section class="rel"><h3>${esc(r.tag_name)}<time>${day(r.published_at)}</time></h3>${body(r.body)}</section>`).join("");
+    }).catch(() => {});
+</script>
+</body>
+</html>
