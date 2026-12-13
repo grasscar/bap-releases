@@ -39,7 +39,7 @@
   <header><img src="bap.png" alt=""><h1>bap 2<span>Aion Companion</span></h1></header>
   <p class="lede">Boss timers, a boss DPS meter with a popout you can keep over the game, and tracking for your loot, Abyss Points and Rank Points, for Aion 2 on Windows.</p>
   <div class="get">
-    <a class="btn" href="https://github.com/authbren/bap-releases/releases/latest/download/bap-2-Setup.exe">Download for Windows</a>
+    <a class="btn" href="https://github.com/grasscar/bap-releases/releases/latest/download/bap-2-Setup.exe">Download for Windows</a>
     <span class="ver" id="ver">The latest version</span>
   </div>
 
@@ -52,7 +52,7 @@
   <p>Once it's installed, bap tells you when there's a new version: an <em>Update</em> button appears beside its version number.</p>
 
   <h2>What's new</h2>
-  <div id="notes"><p class="ver">See <a href="https://github.com/authbren/bap-releases/releases">all versions</a>.</p></div>
+  <div id="notes"><p class="ver">See <a href="https://github.com/grasscar/bap-releases/releases">all versions</a>.</p></div>
 
   <p class="note">bap only reads the game's network traffic on your own PC: it never changes the game or sends anything to it, and it doesn't send your data anywhere. Tools that read game traffic may be against the game's terms of service; use it at your own risk.</p>
 </main>
@@ -68,7 +68,7 @@
     }
     flush(); return out;
   }
-  fetch("https://api.github.com/repos/authbren/bap-releases/releases?per_page=6").then(r => r.ok ? r.json() : Promise.reject())
+  fetch("https://api.github.com/repos/grasscar/bap-releases/releases?per_page=6").then(r => r.ok ? r.json() : Promise.reject())
     .then(rs => {
       rs = rs.filter(r => !r.draft && !r.prerelease); if (!rs.length) return;
       const a = rs[0].assets.find(x => x.name === "bap-2-Setup.exe");
