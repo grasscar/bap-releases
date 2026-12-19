@@ -39,13 +39,13 @@
   <header><img src="bap.png" alt=""><h1>bap 2<span>Aion Companion</span></h1></header>
   <p class="lede">Boss timers, a boss DPS meter with a popout you can keep over the game, and tracking for your loot, Abyss Points and Rank Points, for Aion 2 on Windows.</p>
   <div class="get">
-    <a class="btn" href="https://github.com/grasscar/bap-releases/releases/latest/download/bap-2-Setup.exe">Download for Windows</a>
+    <a class="btn" href="https://github.com/grasscar/bap-releases/releases/latest/download/bap-2.msi">Download for Windows</a>
     <span class="ver" id="ver">The latest version</span>
   </div>
 
   <h2>Installing</h2>
   <ol>
-    <li>Run the setup. Windows may say <em>Windows protected your PC</em>, because the setup isn't signed: click <em>More info</em>, then <em>Run anyway</em>.</li>
+    <li>Run the installer (<code>bap-2.msi</code>). It installs for your Windows account without an admin prompt. If Windows says <em>Windows protected your PC</em>, click <em>More info</em>, then <em>Run anyway</em>.</li>
     <li>bap needs <a href="https://npcap.com/#download">Npcap</a> to see the game's traffic. If it isn't installed, the setup points you to it; keep its default options.</li>
     <li>Start the game. bap opens with it; its shortcut is in the Start menu as <em>bap 2</em>.</li>
   </ol>
@@ -71,7 +71,7 @@
   fetch("https://api.github.com/repos/grasscar/bap-releases/releases?per_page=6").then(r => r.ok ? r.json() : Promise.reject())
     .then(rs => {
       rs = rs.filter(r => !r.draft && !r.prerelease); if (!rs.length) return;
-      const a = rs[0].assets.find(x => x.name === "bap-2-Setup.exe");
+      const a = rs[0].assets.find(x => x.name === "bap-2.msi") || rs[0].assets.find(x => x.name === "bap-2-Setup.exe");
       document.getElementById("ver").textContent = `Version ${rs[0].tag_name}, ${day(rs[0].published_at)}${a ? `, ${(a.size / 1048576).toFixed(1)} MB` : ""}`;
       document.getElementById("notes").innerHTML = rs.map(r => `<section class="rel"><h3>${esc(r.tag_name)}<time>${day(r.published_at)}</time></h3>${body(r.body)}</section>`).join("");
     }).catch(() => {});
