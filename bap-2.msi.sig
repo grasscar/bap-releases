@@ -1,0 +1,4 @@
+bap2-update-signature 1
+version 2026.12.22-340
+sha256 9e581b815237de9d7b5ae7b27026bcd5caa0ddc6cbaa00d271ace21a4458b191
+sig 5Tk77+ALMUDryPvglLVLLAuNlRZ4XkY4C4n4c5+uueU/e7symSbMQ7Me21ycAn7VAbG6sL25XJG/wD0Gw6bQBA==
